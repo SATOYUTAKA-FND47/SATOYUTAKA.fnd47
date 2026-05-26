@@ -1,0 +1,29 @@
+h1 {
+  font-size: 42px;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+.notice {
+  color: green;
+}
+
+#quiz-container {
+  margin-top: 20px;
+}
+ 
+.option-btn {
+  display: block;   /* 横並びではなく、縦一列 */
+  margin: 10px 0; 
+}
+
+button{
+    font-size:20px;
+    background-color: lightblue;
+}
+
+.step-container{
+    margin-top:30px;
+}
