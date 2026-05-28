@@ -1,11 +1,6 @@
 "use strict";
-// 1行目に記載している "use strict" は削除しないでください
-// 今後意識していきたいこと
-// 分からないことがあればなるべくその場で質問する
-// 1回で終わらせず、いろんな数値に置き換えてみて変化を理解する
-// 1%でも多く理解できるようにメンタルで負けないようにする
 
-const quizContainer = document.getElementById("quiz-container");
+const quizContainer = document.getElementById("quizContainer");
 
 const questions = [
     {
@@ -27,7 +22,7 @@ const questions = [
 let currentQuestionIndex = 0;
 let score = 0;
 
-document.getElementById("quiz-btn").addEventListener("click", function(){
+document.getElementById("quizBtn").addEventListener("click", function(){
     startQuiz();
 });
 
@@ -39,18 +34,24 @@ function startQuiz() {
 
 function showQuestion() {
     const quizData = questions[currentQuestionIndex];  
-    const quizTextElement = document.getElementById("quiz-text");
+    const quizTextElement = document.getElementById("quizText");
 
     quizTextElement.textContent = "問題 " + (currentQuestionIndex + 1) + ": " + quizData.question;
     
-    document.getElementById("quiz-btn").style.display = "none";
-    const optionsContainer = document.getElementById("quiz-options");
-    let htmlContent = "";
+    document.getElementById("quizBtn").style.display = "none";
+    const optionsContainer = document.getElementById("quizOptions");
+
+    optionsContainer.innerHTML = "";
     for (let i = 0; i < quizData.options.length; i++) {
-        htmlContent += "<button class='option-btn' onclick='checkAnswer(" + i + ")' ;'>" + quizData.options[i] + "</button>";
-    };
-    optionsContainer.innerHTML = htmlContent;
-  };
+          const button = document.createElement("button");
+          button.textContent = quizData.options[i];
+          button.className = "optionBtn";
+          button.addEventListener("click", function() {
+            checkAnswer(i); // 何番目のボタンかを中に伝える
+        });
+          optionsContainer.appendChild(button);
+    }
+}
 
 // 選択肢ボタンを押したときに動く関数
 window.checkAnswer = function(selectedIndex) {
@@ -114,13 +115,13 @@ const steps = [
 let currentStep = 0;
 
 // ボタン
-const button = document.getElementById("next-btn");
+const nextBtn = document.getElementById("nextBtn");
 
 // 表示エリア
-const stepContainer = document.getElementById("step-container");
+const stepContainer = document.getElementById("stepContainer");
 
 // 手順用ボタンを押した時
-button.addEventListener("click", function(){
+nextBtn.addEventListener("click", function(){
     if(currentStep >= steps.length){
         alert("これで終わりです。手順は確実に覚えてください。");
         return;
