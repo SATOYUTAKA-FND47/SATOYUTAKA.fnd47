@@ -10,11 +10,11 @@ h2 {
   color: green;
 }
 
-#quiz-container {
+#quizContainer {
   margin-top: 20px;
 }
  
-.option-btn {
+.optionBtn {
   display: block;   /* 横並びではなく、縦一列 */
   margin: 10px 0; 
 }
@@ -24,6 +24,11 @@ button{
     background-color: lightblue;
 }
 
-.step-container{
+#stepContainer{
     margin-top:30px;
+}
+
+img{
+    width:400px;
+    margin-top:10px;
 }
